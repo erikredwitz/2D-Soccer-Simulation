@@ -125,7 +125,8 @@ public class Game {
                     shotVelocitySum.add(playerInfluence);
                     player.setMinimalDurationBeforeNextShot(MINIMAL_DURATION_BEFORE_NEXT_SHOT);
                 }
-                ball.setVelocity(shotVelocitySum.scaledWith(1.0/playersWhoTouchTheBall.size()));
+                //es darf sich summieren wegen Impulsübertragung, deshalb ohne Normierung mit Spieleranzahl:
+                ball.setVelocity(shotVelocitySum);
                 ball.setVelocity(
                     ball.getVelocity().rotated((Math.random() - 0.5) * SHOT_RANDOMNESS_MARGIN));
             }

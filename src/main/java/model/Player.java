@@ -63,6 +63,7 @@ public class Player extends MovingFrameElement {
     }
 
 
+    @Override
     public synchronized TwoDimVector getVelocity() {
         return velocity;
     }
@@ -121,7 +122,7 @@ public class Player extends MovingFrameElement {
             strategyOutput.bodyAccelerationDirection(), BODY_ACC_MAX);
         var newShotMode = strategyOutput.shotMode();
         var newShotVelocity = shotVelocity;
-        if (newShotMode == ShotMode.LET_THROUGH) {
+        if (newShotMode != ShotMode.LET_THROUGH) {
             newShotVelocity = Utility.normAndScale(strategyOutput.shotStrength(), strategyOutput.shotDirection(),
                 MAX_SHOT_VELOCITY);
         }
